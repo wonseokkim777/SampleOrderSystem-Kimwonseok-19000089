@@ -6,9 +6,10 @@
 
 ApprovalController::ApprovalController(SampleModel& sm, OrderModel& om,
                                        ProductionLine& pl, OrderView& ov,
-                                       ProductionView& pv)
+                                       ProductionView& pv,
+                                       OrderEventDispatcher& dispatcher)
     : sampleModel_(sm), orderModel_(om), prodLine_(pl),
-      orderView_(ov), prodView_(pv) {}
+      orderView_(ov), prodView_(pv), dispatcher_(dispatcher) {}
 
 void ApprovalController::run() {
     clearScreen();
@@ -85,6 +86,7 @@ void ApprovalController::doApprove(const Order& o) {
     if (s.stock >= o.quantity) {
         sampleModel_.updateStock(s.id, -o.quantity);
         orderModel_.updateStatus(o.orderId, OrderStatus::CONFIRMED);
+        dispatcher_.dispatch(o.orderId, OrderStatus::RESERVED, OrderStatus::CONFIRMED);
         printColored("  [승인 완료] " + o.orderId + " → CONFIRMED\n", Color::Green);
     } else {
         int shortage  = o.quantity - s.stock;
@@ -95,6 +97,7 @@ void ApprovalController::doApprove(const Order& o) {
         ProductionJob job{ o.orderId, s.id, shortage, actualQty, totalMin };
         prodLine_.enqueue(job);
         orderModel_.updateStatus(o.orderId, OrderStatus::PRODUCING);
+        dispatcher_.dispatch(o.orderId, OrderStatus::RESERVED, OrderStatus::PRODUCING);
         printColored("  [생산 등록] " + o.orderId + " → PRODUCING\n", Color::Yellow);
         prodView_.showJobDetail(job, s.name);
     }
@@ -102,5 +105,6 @@ void ApprovalController::doApprove(const Order& o) {
 
 void ApprovalController::doReject(const Order& o) {
     orderModel_.updateStatus(o.orderId, OrderStatus::REJECTED);
+    dispatcher_.dispatch(o.orderId, OrderStatus::RESERVED, OrderStatus::REJECTED);
     printColored("  [거절 완료] " + o.orderId + " → REJECTED\n", Color::Red);
 }

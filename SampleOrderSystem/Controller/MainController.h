@@ -6,6 +6,9 @@
 #include "../View/OrderView.h"
 #include "../View/ProductionView.h"
 #include "../View/MonitorView.h"
+#include "../Service/StockAlertService.h"
+#include "../Service/OrderEventDispatcher.h"
+#include "../Service/ConsoleEventLogger.h"
 #include "SampleController.h"
 #include "OrderController.h"
 #include "ApprovalController.h"
@@ -25,6 +28,10 @@ private:
     OrderModel     orderModel_;
     ProductionLine prodLine_;
 
+    // Services
+    OrderEventDispatcher dispatcher_;
+    ConsoleEventLogger   eventLogger_;
+
     // Views
     SampleView     sampleView_;
     OrderView      orderView_;
@@ -40,10 +47,11 @@ private:
     ProductionController prodCtrl_;
 
     void showMainMenu();
+    void runStockAlert();
     void loadData();
     void saveData();
     void seedDefaultSamples();
 
-    static const std::string kSamplesFile;  // Data/samples.json
-    static const std::string kOrdersFile;   // Data/orders.json
+    static const std::string kSamplesFile;
+    static const std::string kOrdersFile;
 };

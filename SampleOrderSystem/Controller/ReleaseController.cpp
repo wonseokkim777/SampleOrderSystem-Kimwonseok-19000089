@@ -3,8 +3,9 @@
 #include <iostream>
 #include <ctime>
 
-ReleaseController::ReleaseController(OrderModel& om, SampleModel& sm, OrderView& v)
-    : orderModel_(om), sampleModel_(sm), view_(v) {}
+ReleaseController::ReleaseController(OrderModel& om, SampleModel& sm,
+                                     OrderView& v, OrderEventDispatcher& dispatcher)
+    : orderModel_(om), sampleModel_(sm), view_(v), dispatcher_(dispatcher) {}
 
 void ReleaseController::run() {
     clearScreen();
@@ -29,10 +30,10 @@ void ReleaseController::run() {
     }
     const Order& o = *orderOpt;
 
-    // Note 4: 재고 차감은 Phase 4 승인 시점에 이미 완료 → 출고는 상태 전환만
+    // Note 4: 재고 차감은 승인 시점에 완료 → 출고는 상태 전환 + 이벤트만
     orderModel_.updateStatus(o.orderId, OrderStatus::RELEASED);
+    dispatcher_.dispatch(o.orderId, OrderStatus::CONFIRMED, OrderStatus::RELEASED);
 
-    // 처리 일시
     time_t now = time(nullptr);
     struct tm t;
     localtime_s(&t, &now);

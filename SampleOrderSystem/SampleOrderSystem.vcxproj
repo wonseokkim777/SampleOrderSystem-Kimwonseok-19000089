@@ -151,6 +151,9 @@
     <ClCompile Include="Controller\MonitorController.cpp" />
     <ClCompile Include="Controller\ProductionController.cpp" />
     <ClCompile Include="Controller\MainController.cpp" />
+    <ClCompile Include="Service\StockAlertService.cpp" />
+    <ClCompile Include="Service\OrderEventDispatcher.cpp" />
+    <ClCompile Include="Service\ConsoleEventLogger.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Model\Sample.h" />
@@ -171,6 +174,13 @@
     <ClInclude Include="Controller\MonitorController.h" />
     <ClInclude Include="Controller\ProductionController.h" />
     <ClInclude Include="Controller\MainController.h" />
+    <ClInclude Include="Model\ISampleModel.h" />
+    <ClInclude Include="Model\IOrderModel.h" />
+    <ClInclude Include="Service\IAlertSink.h" />
+    <ClInclude Include="Service\IOrderEventListener.h" />
+    <ClInclude Include="Service\StockAlertService.h" />
+    <ClInclude Include="Service\OrderEventDispatcher.h" />
+    <ClInclude Include="Service\ConsoleEventLogger.h" />
     <ClInclude Include="nlohmann\json.hpp" />
   </ItemGroup>
   <ItemGroup>

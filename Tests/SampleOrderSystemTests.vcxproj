@@ -96,17 +96,22 @@
     <ClCompile Include="$(GMockDir)\src\gmock-all.cc">
       <AdditionalIncludeDirectories>$(GTestDir);$(GTestDir)\include;$(GMockDir);$(GMockDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
-    <!-- Production sources (모델만, View/Controller 제외) -->
+    <!-- Production sources -->
     <ClCompile Include="$(SrcDir)\Model\Order.cpp" />
     <ClCompile Include="$(SrcDir)\Model\SampleModel.cpp" />
     <ClCompile Include="$(SrcDir)\Model\OrderModel.cpp" />
     <ClCompile Include="$(SrcDir)\Model\ProductionLine.cpp" />
+    <ClCompile Include="$(SrcDir)\Service\StockAlertService.cpp" />
+    <ClCompile Include="$(SrcDir)\Service\OrderEventDispatcher.cpp" />
+    <ClCompile Include="$(SrcDir)\Service\ConsoleEventLogger.cpp" />
     <!-- Test sources -->
     <ClCompile Include="TestMain.cpp" />
     <ClCompile Include="SampleModelTest.cpp" />
     <ClCompile Include="OrderModelTest.cpp" />
     <ClCompile Include="ProductionLineTest.cpp" />
     <ClCompile Include="ApprovalLogicTest.cpp" />
+    <ClCompile Include="StockAlertServiceTest.cpp" />
+    <ClCompile Include="OrderEventDispatcherTest.cpp" />
   </ItemGroup>
 
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

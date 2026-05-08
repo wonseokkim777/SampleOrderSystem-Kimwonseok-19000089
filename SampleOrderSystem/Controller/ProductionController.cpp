@@ -3,8 +3,10 @@
 #include <iostream>
 
 ProductionController::ProductionController(SampleModel& sm, OrderModel& om,
-                                           ProductionLine& pl, ProductionView& v)
-    : sampleModel_(sm), orderModel_(om), prodLine_(pl), view_(v) {}
+                                           ProductionLine& pl, ProductionView& v,
+                                           OrderEventDispatcher& dispatcher)
+    : sampleModel_(sm), orderModel_(om), prodLine_(pl), view_(v),
+      dispatcher_(dispatcher) {}
 
 void ProductionController::run() {
     clearScreen();
@@ -43,8 +45,9 @@ void ProductionController::doComplete() {
     sampleModel_.updateStock(done->sampleId, done->actualQty);
     if (orderOpt) sampleModel_.updateStock(done->sampleId, -orderOpt->quantity);
 
-    // 주문 상태 CONFIRMED 전환
+    // 주문 상태 CONFIRMED 전환 및 이벤트 발행
     orderModel_.updateStatus(orderId, OrderStatus::CONFIRMED);
+    dispatcher_.dispatch(orderId, OrderStatus::PRODUCING, OrderStatus::CONFIRMED);
 
     view_.showCompleteResult(*done);
 }
